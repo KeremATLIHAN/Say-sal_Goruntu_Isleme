@@ -1,0 +1,22 @@
+experiment_id,intensity,filter,filter_parameters,segmentation,threshold_parameters,morphology,morphology_parameters,counting,development_frames,MAE,RMSE,description
+E01,Orijinal,Yok,,Otsu,Otomatik,Yok,,CCL 8; min_area_filter=none,10,820.4,840.8488568107826,Baseline; küçük bileşenler de sayılır.
+E02,"Gamma 2,0",Yok,,Otsu,Otomatik,Yok,,CCL 8; min_area_filter=none,10,562.4,567.6572909775756,Filtresiz gamma kontrolü.
+E03,"Gamma 2,0",Gaussian,3×3; sigmaX=0,Otsu,Otomatik,Yok,,CCL 8; min_area_filter=none,10,57.6,58.20309270133332,Gaussian 3×3; küçük filtre ile gürültü bastırma.
+E04,"Gamma 2,0",Gaussian,5×5; sigmaX=0,Otsu,Otomatik,Yok,,CCL 8; min_area_filter=none,10,16.1,17.30606829987678,Pipeline A; Gaussian 5×5.
+E05,"Gamma 2,0",Gaussian,7×7; sigmaX=0,Otsu,Otomatik,Yok,,CCL 8; min_area_filter=none,10,2.9,3.8600518131237567,Pipeline B; Gaussian 7×7 ve morfoloji kontrolü.
+E06,"Gamma 2,0",Median,3×3,Otsu,Otomatik,Yok,,CCL 8; min_area_filter=none,10,44.4,45.58727892734989,Gaussian 3×3 ile aynı pencere boyutunda doğrusal olmayan yumuşatma.
+E07,"Gamma 2,0",Konvolüsyonla keskinleştirme,"[[0,-1,0],[-1,5,-1],[0,-1,0]]",Otsu,Otomatik,Yok,,CCL 8; min_area_filter=none,10,1346.4,1357.777816875795,Toplam katsayısı 1 olan 3×3 kernel kenarları güçlendirir.
+E08,Log,Gaussian,3×3; sigmaX=0,Sabit,T=89,Yok,,CCL 8; min_area_filter=none,10,155.1,169.59805423412143,Önceki t003 Development log P75 eşiği tüm karelerde sabit.
+E09,Log,Gaussian,3×3; sigmaX=0,Otsu,Otomatik,Yok,,CCL 8; min_area_filter=none,10,140.5,148.32498103825935,Görüntü başına otomatik global eşik.
+E10,Log,Gaussian,3×3; sigmaX=0,Adaptif Gaussian,blockSize=35; C=5,Yok,,CCL 8; min_area_filter=none,10,1846.4,1847.4060192605198,Önceki Development ayarlarıyla yerel eşikleme.
+E11,"Gamma 2,0",Gaussian,7×7; sigmaX=0,Otsu,Otomatik,Erosion,Elips 3×3; 1 iterasyon,CCL 8; min_area_filter=none,10,8.1,9.50263121456368,İnce bağlantıları veya küçük ön planları aşındırır.
+E12,"Gamma 2,0",Gaussian,7×7; sigmaX=0,Otsu,Otomatik,Erosion,Elips 5×5; 1 iterasyon,CCL 8; min_area_filter=none,10,14.2,15.362291495737216,İnce bağlantıları veya küçük ön planları aşındırır.
+E13,"Gamma 2,0",Gaussian,7×7; sigmaX=0,Otsu,Otomatik,Dilation,Elips 3×3; 1 iterasyon,CCL 8; min_area_filter=none,10,4.5,5.06951674225463,Ön planı büyütür ve yakın parçaları birleştirebilir.
+E14,"Gamma 2,0",Gaussian,7×7; sigmaX=0,Otsu,Otomatik,Dilation,Elips 5×5; 1 iterasyon,CCL 8; min_area_filter=none,10,9.3,9.91463564635635,Ön planı büyütür ve yakın parçaları birleştirebilir.
+E15,"Gamma 2,0",Gaussian,7×7; sigmaX=0,Otsu,Otomatik,Opening,Elips 3×3; 1 iterasyon,CCL 8; min_area_filter=none,10,8.8,9.989994994993742,Erosion → dilation ile küçük ön plan bileşenlerini bastırır.
+E16,"Gamma 2,0",Gaussian,7×7; sigmaX=0,Otsu,Otomatik,Opening,Elips 5×5; 1 iterasyon,CCL 8; min_area_filter=none,10,16.0,16.413409152275463,Erosion → dilation ile küçük ön plan bileşenlerini bastırır.
+E17,"Gamma 2,0",Gaussian,7×7; sigmaX=0,Otsu,Otomatik,Closing,Elips 3×3; 1 iterasyon,CCL 8; min_area_filter=none,10,3.4,4.219004621945797,Dilation → erosion ile dar aralıkları kapatır.
+E18,"Gamma 2,0",Gaussian,7×7; sigmaX=0,Otsu,Otomatik,Closing,Elips 5×5; 1 iterasyon,CCL 8; min_area_filter=none,10,5.7,6.284902544988268,Dilation → erosion ile dar aralıkları kapatır.
+E19,"Gamma 2,0",Gaussian,7×7; sigmaX=0,Otsu,Otomatik,Opening → Closing,Elips 3×3; işlem başına 1 iterasyon,CCL 8; min_area_filter=none,10,10.0,10.807404868885037,Aynı iki işlem ve kernel ile sıra etkisi.
+E20,"Gamma 2,0",Gaussian,7×7; sigmaX=0,Otsu,Otomatik,Closing → Opening,Elips 3×3; işlem başına 1 iterasyon,CCL 8; min_area_filter=none,10,10.2,10.972693379476162,Aynı iki işlem ve kernel ile sıra etkisi.
+E21,Log,Gaussian,3×3; sigmaX=0; arka plan σ=35,İki kollu Hysteresis,Global 89/133; yerel 20/50,Binary Hole Filling ve birleşim,"Globalle örtüşmeyen, alanı >1000 px olan adaylara dolgu",CCL 8; min_area_filter=none,10,1.8,1.8439088914585775,Kilitli Pipeline C; mevcut Development kayıtları.

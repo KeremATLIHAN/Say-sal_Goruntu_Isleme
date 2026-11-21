@@ -1,0 +1,7 @@
+/dataset/
+/.venv/
+/.venv-*/
+/cellpose_outputs/
+/.ipynb_checkpoints/
+/.DS_Store
+/.local-backups/

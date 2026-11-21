@@ -1,0 +1,64 @@
+# Mikroskobik görüntülerde klasik yöntemlerle hücre sayımı
+
+Bu yüksek lisans ara sınav projesi, Fluo-N2DH-GOWT1 görüntülerinde hücreleri bölütler ve bağlı bileşenleri sayar. Notebook, yoğunluk dönüşümlerini, uzamsal filtreleri, sabit ve adaptif eşiklemeyi, Otsu, Hysteresis, morfolojik işlemler ve Watershed'i Development kümesinde inceler. Başlangıç yöntemi ham gri görüntüde Otsu ve 8 komşuluklu bağlı bileşen analizidir.
+
+## Veri seti ve bölünme
+
+Cell Tracking Challenge eğitim arşivini indirip açın. Notebook, proje köküne göre `dataset/Fluo-N2DH-GOWT1/` altında `01` ve `02` görüntü klasörlerini ve `01_GT/TRA` takip anotasyonlarını kullanır. [Resmî veri seti sayfası](https://celltrackingchallenge.net/2d-datasets/) · [Eğitim arşivi](https://data.celltrackingchallenge.net/training-datasets/Fluo-N2DH-GOWT1.zip)
+
+Seçim seed'i **31028**. Referans sayılar, her takip görüntüsündeki benzersiz pozitif etiketlerin sayısıdır.
+
+| Grup | Sekans | Kareler |
+|---|---|---|
+| Development | 01 | 3, 4, 6, 14, 35, 59, 60, 62, 65, 68 |
+| Validation | 01 | 43, 49, 53, 82, 89 |
+| Test | 02 | 33–37, 54–58, 75–79 |
+
+Görüntü kimliği sekans ve kare indeksinden oluşur. Sequence 01 ve 02'deki `t035.tif` ayrı görüntülerdir. Bölüm 2’deki `t003`, `t035` ve `t068`, Development kümesinin farklı zaman noktalarını temsil eder. Bu kareler görsel inceleme ve deneysel geliştirmede kullanılmıştır. Üyelikleri bölüm 3’te doğrulanır.
+
+## Kurulum ve çalıştırma
+
+Python 3.13.3 ile doğrulandı. Proje kökünden çalıştırın.
+
+```bash
+python3.13 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements.txt
+```
+
+VS Code'da Jupyter eklentisiyle `main.ipynb` dosyasını açın ve `.venv/bin/python` kernel'ini seçin. Temiz kernel'de hücreleri yukarıdan aşağı çalıştırın. Notebook önce görüntüleri ve veri ayrımını doğrular, ardından Sequence 01 referanslarını sayar. Baseline ve Development deneylerinden sonra üç adayın Validation metriklerini hesaplar. Son hücre, kilitli dosyaları ve Sequence 02 tahminlerini salt okunur olarak doğrular.
+
+## Nihai Pipeline C
+
+1. Logaritmik dönüşüm ve Gaussian 3×3.
+2. Global Hysteresis (89, 133).
+3. Gaussian σ=35 arka plan tahmini, çıkarma ve yerel kontrast Hysteresis (20, 50).
+4. Global maskeyle örtüşmeyen ve alanı 1.000 pikselden büyük adayları seçme.
+5. Seçilen adaylarda Binary Hole Filling, global maskeyle birleşim ve 8 komşuluklu bağlı bileşen sayımı.
+
+Pipeline C, düzeltilmiş Validation MAE'si 2,60 ile üç aday arasında en düşük hatayı verdi. Önceki sayımda sıfır etiketi iki kez dışlanıyordu. Beş referans sayı düzeltilip kayıtlı tahminler kare ve yöntem bazında doğrulandı. `final_pipeline.json` içindeki eski Validation metrikleri, kilitleme anının tarihsel kaydıdır.
+
+## Dosyalar ve Test kilidi
+
+| Dosya | İçerik |
+|---|---|
+| `main.ipynb` | Deneysel geçmiş, klasik yöntemler, karşılaştırmalar ve kilit doğrulaması |
+| `selected_frames.csv` | Seed, sekans, kare ve Test blokları |
+| `experiments.csv` | Development yöntemleri, parametreleri, MAE ve RMSE |
+| `validation_results.csv` | Kare başına referans, tahmin, hata ve süre, ayrıca yöntem başına MAE, RMSE ve ortalama süre |
+| `final_pipeline.json` | Kilitleme anındaki Pipeline C yapılandırması |
+| `test_predictions_locked.csv` | 15 Sequence 02 görüntüsü için kayıtlı Baseline ve Pipeline C tahminleri ve süreleri |
+
+Son hücre üç korunan dosyanın SHA-256 değerlerini kontrol eder, tahmin sayılarını bellekte yeniden hesaplar ve kilitli CSV ile karşılaştırır. Uyuşmazlıkta hata verir. Test anotasyonları ve Test performansı bu çalıştırma akışının dışındadır. Validation süreleri görüntü ve anotasyon okuma hariç, yöntem başına görüntü işleme süresinin ortalamasıdır.
+
+### GitHub teslim kopyası
+
+Bu paketteki [main.ipynb](main.ipynb), gömülü kod çıktıları ve görselleri temizlenmiş GitHub teslim sürümüdür. Tekrarlanabilir görüntü seçimi için notebook, ödev yönergesine göre hesaplanan 31028 seed değerini kullanır. Veri seti, sanal ortamlar ve yerel yedekler teslim paketinin dışındadır.
+
+Yönergeye göre bağımsız Test değerlendirmesinden önce kilitli tahmin ve yapılandırma ayrı bir GitHub commit’iyle kayda alınmalıdır.
+
+## Metodolojik sınırlılıklar
+
+Pipeline C’nin 89/133 ve 20/50 Hysteresis eşikleri ile 1.000 pikselden büyük aday alanı koşulu geliştirme sırasında özellikle `t003` üzerinden belirlenmiştir. Development MAE’si 1,80 bu geliştirme sürecinin sonucudur. Parametre optimizasyonu yapılmayan ayrı Validation kümesinde MAE 2,60, RMSE 2,9326 olmuştur. Development nesne eşleştirmesinde 152 TP, 87 FP ve 69 FN ölçülmüştür. Eksik ve fazla tahminler sayımda birbirini dengeleyebilir. Bu nesne değerlendirmesindeki takip etiketleri, Cell Tracking Challenge'ın ayrı SEG anotasyonlarının yerine geçmez. [Cell Tracking Challenge anotasyon türleri](https://celltrackingchallenge.net/annotations/)
+
+Baseline küçük gürültü bileşenlerini saymaya duyarlıdır. Sequence 01 ve 02 arasındaki yoğunluk, kontrast ve arka plan farklılıkları sabit eşiklerin performansını etkileyebilir. Pipeline C'nin genelleme performansı bağımsız Test değerlendirmesiyle ölçülebilir.
