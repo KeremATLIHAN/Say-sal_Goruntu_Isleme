@@ -61,4 +61,26 @@ Yönergeye göre bağımsız Test değerlendirmesinden önce kilitli tahmin ve y
 
 Pipeline C’nin 89/133 ve 20/50 Hysteresis eşikleri ile 1.000 pikselden büyük aday alanı koşulu geliştirme sırasında özellikle `t003` üzerinden belirlenmiştir. Development MAE’si 1,80 bu geliştirme sürecinin sonucudur. Parametre optimizasyonu yapılmayan ayrı Validation kümesinde MAE 2,60, RMSE 2,9326 olmuştur. Development nesne eşleştirmesinde 152 TP, 87 FP ve 69 FN ölçülmüştür. Eksik ve fazla tahminler sayımda birbirini dengeleyebilir. Bu nesne değerlendirmesindeki takip etiketleri, Cell Tracking Challenge'ın ayrı SEG anotasyonlarının yerine geçmez. [Cell Tracking Challenge anotasyon türleri](https://celltrackingchallenge.net/annotations/)
 
-Baseline küçük gürültü bileşenlerini saymaya duyarlıdır. Sequence 01 ve 02 arasındaki yoğunluk, kontrast ve arka plan farklılıkları sabit eşiklerin performansını etkileyebilir. Pipeline C'nin genelleme performansı bağımsız Test değerlendirmesiyle ölçülebilir.
+Baseline küçük gürültü bileşenlerini saymaya duyarlıdır. Sequence 01 ve 02 arasındaki yoğunluk, kontrast ve arka plan farklılıkları sabit eşiklerin performansını etkileyebilir.
+
+## Bağımsız Test sonuçları
+
+Kilit commit'i ve SHA-256 değerleri doğrulandıktan sonra Sequence 02'nin 15 sabit karesinin TRA referansları değerlendirilmiştir. Pipeline yeniden çalıştırılmamış, tahminler ve parametreler değiştirilmemiştir. Test MAE/RMSE değerleri Baseline için 2033,33/2041,15, Pipeline C için 2,87/3,04 hücredir. Pipeline C 15 karenin tamamında eksik sayım yapmıştır.
+
+Test sonuçlarını kilitli tahminlerden yeniden oluşturmak için proje kökünde çalıştırın:
+
+```bash
+python evaluate_test.py dataset/Fluo-N2DH-GOWT1
+```
+
+Bu bağımsız komut, notebook'u veya pipeline'ı çalıştırmadan kilit geçmişini ve dosyaları doğrular, Test TRA etiketlerini okur ve aşağıdaki çıktıları oluşturur:
+
+| Dosya | İçerik |
+|---|---|
+| [test_results.csv](test_results.csv) | 15 kare × 2 yöntem; referans, tahmin, işaretli/mutlak/kare hata ve kayıtlı süre |
+| [test_metrics.csv](test_metrics.csv) | Tüm Test kümesi ve üç blok için MAE, RMSE, ortalama hata ve süre |
+| [figures/test_counts_errors.png](figures/test_counts_errors.png) | Üç Test bloğunda referans, tahmin ve işaretli hata |
+| [figures/test_mae_comparison.png](figures/test_mae_comparison.png) | Baseline ve Pipeline C Test MAE karşılaştırması |
+| [TEST_EVALUATION.md](TEST_EVALUATION.md) | Test protokolü, sonuç tabloları, zamansal ve bilimsel tartışma |
+
+Test değerlendirmesi ayrı commit'te tutulur. Veri seti görüntüleri ve referans maskeleri repository'ye eklenmez.
