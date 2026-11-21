@@ -1,0 +1,29 @@
+{
+  "pipeline": "C",
+  "dataset": "Fluo-N2DH-GOWT1",
+  "test_sequence": "02",
+  "selection_seed": 31028,
+  "validation_MAE": 3.2,
+  "validation_RMSE": 3.63318,
+  "processing": [
+    "log_transformation",
+    "gaussian_3x3",
+    "global_hysteresis",
+    "local_background_subtraction",
+    "contrast_hysteresis",
+    "candidate_selection",
+    "binary_fill_holes",
+    "connected_components_8"
+  ],
+  "parameters": {
+    "global_low": 89,
+    "global_high": 133,
+    "background_sigma": 35,
+    "contrast_low": 20,
+    "contrast_high": 50,
+    "candidate_area_strictly_greater_than": 1000,
+    "candidate_must_not_overlap_global_mask": true,
+    "connectivity": 8
+  },
+  "reference_data_used_for_prediction": false
+}
