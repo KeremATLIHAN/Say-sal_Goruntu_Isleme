@@ -1,5 +1,7 @@
 # Mikroskobik görüntülerde klasik yöntemlerle hücre sayımı
 
+**Teknik rapor:** PDF ve Word teslim kopyaları, öğrenci bilgileri ve örnek mikroskopi görüntüleri içerdiğinden dersin özel teslim ortamı için ayrı tutulur (yönerge §18.5).
+
 Bu yüksek lisans ara sınav projesi, Fluo-N2DH-GOWT1 görüntülerinde hücreleri bölütler ve bağlı bileşenleri sayar. Notebook, yoğunluk dönüşümlerini, uzamsal filtreleri, sabit ve adaptif eşiklemeyi, Otsu, Hysteresis, morfolojik işlemler ve Watershed'i Development kümesinde inceler. Başlangıç yöntemi ham gri görüntüde Otsu ve 8 komşuluklu bağlı bileşen analizidir.
 
 ## Veri seti ve bölünme
@@ -84,3 +86,18 @@ Bu bağımsız komut, notebook'u veya pipeline'ı çalıştırmadan kilit geçmi
 | [TEST_EVALUATION.md](TEST_EVALUATION.md) | Test protokolü, sonuç tabloları, zamansal ve bilimsel tartışma |
 
 Test değerlendirmesi ayrı commit'te tutulur. Veri seti görüntüleri ve referans maskeleri repository'ye eklenmez.
+
+## Kilit sonrası nesne analizi ve ek deney kayıtları
+
+Nihai rapor, Development, Validation ve Test kümelerinde IoU ve TRA işareti çoğunluk kapsamasına dayalı bire bir eşleşmeleri karşılaştırır. Bu analiz kilitli parametreleri veya tahminleri değiştirmez. Test için kapsama F1 0,891, IoU F1 0,423'tür; kapsama ölçütü resmi DET/TRA puanı değildir.
+
+| Dosya | İçerik |
+|---|---|
+| [intensity_comparison.csv](intensity_comparison.csv) | 15 Development yoğunluk dönüşümü; özgün notebook kayıtlarından Otsu ve CCL 8 ile karşılaştırma |
+| [object_audit_all.csv](object_audit_all.csv) | 30 kare için IoU ve kapsama eşleşmeleri |
+| [object_audit_summary.json](object_audit_summary.json) | Grup özetleri, TRA yoğunluğu ve Y04/Y10 maske eşitliği |
+| [test_object_audit.csv](test_object_audit.csv) | 15 Test karesine ait ayrıntılı nesne denetimi |
+| [analyze_final.py](analyze_final.py) | Kilitli notebook fonksiyonlarıyla analizlerin yeniden üretimi |
+| [figures/test_plot.png](figures/test_plot.png) | Test zaman grafiği (Baseline ayrı panelde) |
+
+Kilit sonrası analizi yeniden üretmek için, veri seti yerleştirildikten sonra proje kökünden `python analyze_final.py` komutunu çalıştırın. Varsayılan çıktılar repository'nin dışında, kardeş `cell_count_analysis` klasöründe oluşturulur. Farklı veri ve çıktı konumları için `--dataset` ve `--output` seçenekleri kullanılabilir. Örnek görüntü üzerindeki kontur gösterimi ve morfoloji görseli de yerelde üretilir ve özel teknik raporda sunulur. GitHub notebook'u kilitli, çıktı görselleri temizlenmiş teslim sürümüdür; özgün görselli notebook yerel kaynak projede korunmaktadır.

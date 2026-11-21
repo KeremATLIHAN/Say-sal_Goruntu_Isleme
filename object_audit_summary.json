@@ -1,0 +1,140 @@
+{
+  "groups": {
+    "Development": {
+      "reference": 221,
+      "predicted": 239,
+      "TP": 152,
+      "FP": 87,
+      "FN": 69,
+      "FN_noOverlap": 5,
+      "FN_overlap": 64,
+      "coverage_TP": 214,
+      "coverage_FP": 25,
+      "coverage_FN": 7,
+      "coverage_FN_noOverlap": 5,
+      "coverage_FN_overlap": 2,
+      "coverage_splits": 2,
+      "multi_components": 2,
+      "IoU_F1": 0.6608695652173913,
+      "coverage_F1": 0.9304347826086956
+    },
+    "Validation": {
+      "reference": 110,
+      "predicted": 119,
+      "TP": 74,
+      "FP": 45,
+      "FN": 36,
+      "FN_noOverlap": 4,
+      "FN_overlap": 32,
+      "coverage_TP": 105,
+      "coverage_FP": 14,
+      "coverage_FN": 5,
+      "coverage_FN_noOverlap": 4,
+      "coverage_FN_overlap": 1,
+      "coverage_splits": 1,
+      "multi_components": 1,
+      "IoU_F1": 0.6462882096069869,
+      "coverage_F1": 0.9170305676855895
+    },
+    "Test": {
+      "reference": 440,
+      "predicted": 397,
+      "TP": 177,
+      "FP": 220,
+      "FN": 263,
+      "FN_noOverlap": 60,
+      "FN_overlap": 203,
+      "coverage_TP": 373,
+      "coverage_FP": 24,
+      "coverage_FN": 67,
+      "coverage_FN_noOverlap": 60,
+      "coverage_FN_overlap": 7,
+      "coverage_splits": 0,
+      "multi_components": 0,
+      "IoU_F1": 0.4229390681003584,
+      "coverage_F1": 0.8912783751493429
+    }
+  },
+  "test_TRA_region_median_intensity": {
+    "no_overlap": {
+      "n": 60,
+      "median": 2.0
+    },
+    "matched": {
+      "n": 373,
+      "median": 10.0
+    },
+    "partial": {
+      "n": 7,
+      "median": 7.0
+    }
+  },
+  "Y04_Y10_development": [
+    {
+      "frame": 3,
+      "Y04_otsu": 0.0,
+      "Y10_otsu": 0.0,
+      "different_pixels": 0
+    },
+    {
+      "frame": 4,
+      "Y04_otsu": 0.0,
+      "Y10_otsu": 0.0,
+      "different_pixels": 0
+    },
+    {
+      "frame": 6,
+      "Y04_otsu": 0.0,
+      "Y10_otsu": 0.0,
+      "different_pixels": 0
+    },
+    {
+      "frame": 14,
+      "Y04_otsu": 0.0,
+      "Y10_otsu": 0.0,
+      "different_pixels": 0
+    },
+    {
+      "frame": 35,
+      "Y04_otsu": 0.0,
+      "Y10_otsu": 0.0,
+      "different_pixels": 0
+    },
+    {
+      "frame": 59,
+      "Y04_otsu": 0.0,
+      "Y10_otsu": 0.0,
+      "different_pixels": 0
+    },
+    {
+      "frame": 60,
+      "Y04_otsu": 0.0,
+      "Y10_otsu": 0.0,
+      "different_pixels": 0
+    },
+    {
+      "frame": 62,
+      "Y04_otsu": 0.0,
+      "Y10_otsu": 0.0,
+      "different_pixels": 0
+    },
+    {
+      "frame": 65,
+      "Y04_otsu": 0.0,
+      "Y10_otsu": 0.0,
+      "different_pixels": 0
+    },
+    {
+      "frame": 68,
+      "Y04_otsu": 0.0,
+      "Y10_otsu": 0.0,
+      "different_pixels": 0
+    }
+  ],
+  "t003_TRA_geometry": {
+    "frame": 3,
+    "markers": 23,
+    "equal_width_height": 15,
+    "example_45x45_area1649": 3
+  }
+}

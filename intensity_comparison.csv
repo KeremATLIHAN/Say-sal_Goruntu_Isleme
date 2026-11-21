@@ -1,0 +1,16 @@
+method,description,MAE,median_error,min_error,max_error
+Y09_C,Gamma 2.0,562.4,543.0,438,733
+Y03,%1-99 Persentil,623.2,614.5,532,687
+Y06,"CLAHE (4.0, 8x8)",641.2,637.0,585,704
+Y07,"CLAHE (2.0, 16x16)",672.3,621.5,561,834
+Y05,"CLAHE (2.0, 8x8)",679.7,623.5,556,847
+Y11_A,Sigmoid k=0.05,762.1,677.0,522,1077
+Y11_B,Sigmoid k=0.10,808.0,777.0,606,1077
+Y11_C,Sigmoid k=0.20,808.1,777.0,606,1077
+Y01,Orijinal,820.4,777.0,606,1056
+Y09_B,Gamma 1.0 - Kontrol,820.4,777.0,606,1056
+Y02,Min-Max Contrast Stretching,830.5,796.5,627,1056
+Y08,Histogram Matching,871.5,874.0,815,969
+Y09_A,Gamma 0.5,12830.7,11303.0,874,28073
+Y04,Histogram Equalization,26709.5,26560.5,20345,32356
+Y10,Log Transformation,26709.5,26560.5,20345,32356

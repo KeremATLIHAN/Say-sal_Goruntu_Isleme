@@ -5,3 +5,9 @@
 /.ipynb_checkpoints/
 /.DS_Store
 /.local-backups/
+/Hucre_Sayimi_Teknik_Rapor.pdf
+/Hucre_Sayimi_Teknik_Rapor.docx
+/figures/test_overlay.png
+/figures/morph.png
+__pycache__/
+.env
